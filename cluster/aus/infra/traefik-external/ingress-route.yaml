@@ -17,6 +17,15 @@ spec:
     passthrough: true
 ---
 apiVersion: traefik.io/v1alpha1
+kind: ServersTransport
+metadata:
+  name: crafty-insecure
+  namespace: default
+spec:
+  insecureSkipVerify: true
+
+---
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: crafty
@@ -29,5 +38,7 @@ spec:
       services:
         - name: crafty
           port: 8443
+          scheme: https
+          serversTransport: crafty-insecure
   tls:
     secretName: aksine-lcl
