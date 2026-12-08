@@ -25,7 +25,7 @@ spec:
   entryPoints:
     - websecure
   routes:
-    - match: HostSNI(`crafty.aksine.lcl`)
+    - match: Host(`crafty.aksine.lcl`)
       services:
         - name: crafty
           port: 8443
