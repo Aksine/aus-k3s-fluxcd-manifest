@@ -11,4 +11,17 @@ spec:
     port: 8971
     targetPort: 8971
   type: ExternalName
-
+---
+apiVersion: v1
+kind: Service
+metadata:
+  annotations: {}
+  name: crafty
+  namespace: default
+spec:
+  externalName: 192.168.10.253
+  ports:
+  - name: https
+    port: 8443
+    targetPort: 8443
+  type: ExternalName
