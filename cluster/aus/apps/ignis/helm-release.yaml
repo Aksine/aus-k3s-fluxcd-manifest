@@ -104,7 +104,7 @@ spec:
       vault:
         enabled: true
         type: persistentVolumeClaim
-        existingClaim: obsidian-vault   # <- name of your PVC
+        existingClaim: ignis-pvc   # <- name of your PVC
         globalMounts:
           - path: /vaults/Obsidian       # vault name shown in Ignis
             # If the PVC's root is .../shares rather than .../shares/Obsidian:
